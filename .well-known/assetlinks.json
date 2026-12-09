@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.budjet.personal",
+      "sha256_cert_fingerprints": [
+        "AC:14:37:1C:F0:BC:77:16:D1:2D:CA:1C:6B:95:A0:3C:EE:EA:99:72:86:4B:5F:39:77:3C:13:B5:AC:1F:4E:2F",
+        "D1:92:3E:90:BF:F2:9C:AD:BE:8C:FB:07:18:07:2A:89:E8:1D:77:59:11:9F:E3:A6:2F:38:96:8B:E8:E5:F4:A0"
+      ]
+    }
+  }
+]

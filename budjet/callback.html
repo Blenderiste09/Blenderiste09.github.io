@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Retour vers BudJet</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f7f6f2;
+      color: #1c1c1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #141413; color: #f2f1ec; }
+      .card { background: #1f1f1d; border-color: #2f2f2b; }
+      p { color: #b5b4ac; }
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e6e4dc;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    p { font-size: 0.95rem; line-height: 1.5; margin: 0 0 20px; color: #55544e; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: #1f6f54;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">Retour vers BudJet…</h1>
+    <p id="desc">Si l'application ne s'ouvre pas automatiquement, appuie sur le bouton ci-dessous.</p>
+    <a id="open-btn" class="btn hidden" href="#">Ouvrir BudJet</a>
+  </main>
+  <script>
+    (function () {
+      var incoming = new URLSearchParams(window.location.search);
+      var forwarded = new URLSearchParams();
+      ["code", "state", "error", "error_description"].forEach(function (key) {
+        var val = incoming.get(key);
+        if (val !== null && val.length <= 2048) {
+          forwarded.set(key, val);
+        }
+      });
+
+      var query = forwarded.toString();
+      if (!query) {
+        document.getElementById("title").textContent = "BudJet";
+        document.getElementById("desc").textContent =
+          "Cette page sert uniquement au retour après la connexion bancaire dans BudJet.";
+        return;
+      }
+
+      var customUrl = "app.budjet.personal://callback?" + query;
+      var intentUrl =
+        "intent://callback?" +
+        query +
+        "#Intent;scheme=app.budjet.personal;package=app.budjet.personal;end";
+
+      var btn = document.getElementById("open-btn");
+      btn.href = intentUrl;
+      btn.classList.remove("hidden");
+
+      try {
+        window.history.replaceState({}, "", window.location.pathname);
+      } catch (_) {}
+
+      window.location.replace(customUrl);
+    })();
+  </script>
+</body>
+</html>
